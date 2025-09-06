@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block head %} <title>Page Not Found | Rolsa Technologies</title> {% endblock %}
+
+{% block content %}
+
+    <div class="pnf-wrapper">
+
+        <img src="{{ url_for('static', filename='/photos/404.png') }}" alt="Stressed Planet and Thermometer" class="pnf">
+        <h1 class="k2d-extrabold">404—Page Not Found</h1>
+        <p class="comfortaa-regular pnf-text">
+            It seems we can't find what you're looking for. The page may not be available currently, or maybe your spellings wrong.
+             It's okay to make mistakes, just keep on fighting!
+        </p>
+
+    </div>
+
+
+{% endblock %}

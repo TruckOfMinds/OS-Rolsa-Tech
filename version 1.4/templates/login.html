@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block head %} <title>Login | Rolsa Technologies</title> {% endblock %}
+
+{% block content %}
+
+    <div class="wrapper">
+
+        <div class="details">
+            <h3 class="k2d-extrabold log">Log Into Your Account</h3>
+
+            {# retrieves and displays a list of flash() messages #}
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for cat, msg in messages %}
+                        <p class="flashes {{cat}} k2d-medium"><i>{{ msg }}</i></p>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="post">
+
+                <div class="input-x-label">
+                    <label for="uname" class="comfortaa-medium">Enter Your Username</label>
+                    <input type="text" name="uname" id="uname"/>
+                </div>
+                <div class="input-x-label">
+                    <label for="pword" class="comfortaa-medium">Enter Your Password</label>
+                    <input type="password" name="pword" id="pword"/>
+                </div>
+
+                <button type="submit" class="my-button"><p class="k2d-bold">Log In</p></button>
+
+            </form>
+
+            <div class="ui horizontal divider comfortaa-bold">New to Rolsa Technologies?</div>
+
+            <a href="{{ url_for('sign_up') }}" class="my-button small k2d-bold">Sign Up</a>
+        </div>
+
+        <img src="{{ url_for('static', filename='/photos/login.png') }}" alt="Electric Vehicle Digital Image" class="sign-img">
+        
+    </div>
+
+{% endblock %}

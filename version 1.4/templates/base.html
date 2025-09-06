@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=K2D:ital,wght@0,500;0,700;0,800;1,800&display=swap" rel="stylesheet">
+
+        <script src="https://code.jquery.com/jquery-3.7.1.slim.js" integrity="sha256-UgvvN8vBkgO0luPSUl2s8TIlOSYRoGFAX4jlCIm9Adc=" crossorigin="anonymous"></script>
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fomantic-ui/2.9.4/semantic.min.css" integrity="sha512-ySrYzxj+EI1e9xj/kRYqeDL5l1wW0IWY8pzHNTIZ+vc1D3Z14UDNPbwup4yOUmlRemYjgUXsUZ/xvCQU2ThEAw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/fomantic-ui/2.9.4/semantic.min.js" integrity="sha512-Y/wIVu+S+XJsDL7I+nL50kAVFLMqSdvuLqF2vMoRqiMkmvcqFjEpEgeu6Rx8tpZXKp77J8OUpMKy0m3jLYhbbw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+        <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}" />
+        <link rel="icon" href="{{ url_for('static', filename='/photos/logo.svg') }}" />
+        <script src="{{ url_for('static', filename='setTheme.js') }}"></script> {# removes FOUC on reload #}
+        <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+
+        {% block head %}{% endblock %}
+    </head>
+    <body> {# flex #}
+        
+        <div class="ui sidebar inverted vertical menu">
+            <a href="{{ url_for('home') }}" class="item">
+                <i class="home icon"></i>
+                <p class="k2d-bold">Home</p>
+            </a>
+            <a href="/products" class="item">
+                <i class="solar panel icon"></i>
+                <p class="k2d-bold">Products</p>
+            </a>
+            <a href="{{ url_for('services') }}" class="item">
+                <p class="k2d-bold">Services</p>
+            </a>
+            <a class="item" id="themer">
+                 <i class="adjust icon"></i> <p class="k2d-bold">Change Theme</p>
+            </a>
+            <a href="{{ url_for('account') }}" class="item">
+                {% if session['user'] %}
+                        <a class="my-button circle big {{on['account']}}" href="{{ url_for('account') }}"> <i class="user icon"></i> </a>
+                {% else %}
+                        <div class="logins">
+                            <a  href="{{ url_for('login') }}" class="k2d-bold">Login </a>
+                            <a  href="{{ url_for('sign_up') }}" class="k2d-bold">Sign Up</a>
+                        </div>
+                {% endif %}
+            </a>
+        </div>
+        
+        <div class="pusher">
+            <nav id="top"> {# grid #}
+
+                <div class="page-buttons">
+
+                    <a class="my-button small {{on['home']}} desktop" href="{{ url_for('home') }}">
+                        <i class="home icon"></i>
+                        <p class="k2d-bold">Home</p>
+                    </a>
+                    <a class="my-button small {{on['products']}} desktop" href="/products">
+                        <i class="solar panel icon"></i>
+                        <p class="k2d-bold">Products</p>
+                    </a>
+                    <a class="my-button small {{on['services']}} desktop" href="{{ url_for('services') }}">
+                        <i class="wrench icon"></i>
+                        <p class="k2d-bold">Services</p>
+                    </a>
+
+                </div>
+
+                <a href="{{ url_for('home') }}" id="logo"><img alt="Rolsa Technologies"/></a>
+
+                <div class="user-buttons">
+
+                    <a class="my-button small circle desktop" id="themer"> <i class="adjust icon"></i> </a>
+
+                    <div class="menu my-button circle big mobile"><i class="hamburger icon"></i></div>
+
+                    {% if session['user'] %}
+                        <a class="my-button circle big {{on['account']}} desktop" href="{{ url_for('account') }}"> <i class="user icon"></i> </a>
+                    {% else %}
+                        <div class="logins">
+                            <a class="my-button small {{on['login']}} desktop" href="{{ url_for('login') }}"> <p class="k2d-bold">Login</p> </a>
+                            <a class="signup my-button small {{on['signup']}} desktop" href="{{ url_for('sign_up') }}"> <p class="k2d-bold">Sign Up</p> </a>
+                        </div>
+                    {% endif %}
+
+
+                </div>
+
+            </nav>
+
+            {% block content %}{% endblock %}
+
+            <footer> {# grid #}
+
+                <img src="{{ url_for('static', filename='/photos/footer_logo.svg') }}" alt="Rolsa Technologies" class="f-logo"/>
+                
+                <div class="contact">
+                    <p class="k2d-extrabold">Contact Us</p>
+                    <a {# add mailto href for actual email #} class="comfortana-regular">RolsaTech@gmail.com</a>
+                    <a {# add mailto href for actual email #} class="comfortana-regular">Support@RoTech.co.uk</a>
+                </div>
+
+                <div class="sections">
+                    <a href="/home#top" class="comfortaa-regular">Home</a>
+                    <a href="/products" class="comfortaa-regular">Products</a>
+                    <a href="{{ url_for('services') }}" class="comfortaa-regular">Services</a>
+                    <a href="/home#about" class="comfortaa-regular">About Us</a>
+                    <a href="/home#carbon" class="comfortaa-regular">Carbon Calculator</a>
+                    <!-- <a class="comfortaa-regular">News</a> -->
+                </div>
+                
+            </footer>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block head %} <title>Sign Up | Rolsa Technologies</title> {% endblock %}
+
+{% block content %}
+
+    <div class="wrapper">
+
+        <img src="{{ url_for('static', filename='/photos/signup.jpg') }}" alt="Blue & Orange Solar Panel Renewable Energy Digital Image" class="sign-img">
+
+        <div class="details">
+            <h3 class="k2d-extrabold log">Start a New Journey with Us!</h3>
+
+            {# retrieves and displays a list of flash() messages #}
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for cat, msg in messages %}
+                        <p class="flashes {{cat}} k2d-medium"><i>{{ msg }}</i></p>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="post">
+                <div class="input-x-label">
+                    <label for="fName" class="comfortaa-medium">Enter Your First Name</label>
+                    <input type="text" name="fname" id="fName"/>
+                </div>
+                <div class="input-x-label">
+                    <label for="lName" class="comfortaa-medium">Enter Your Last Name</label>
+                    <input type="text" name="lname" id="lName"/>
+                </div>
+                <div class="input-x-label">
+                    <label for="username" class="comfortaa-medium">Enter Your UserName</label>
+                    <input type="text" name="uname" id="username"/>
+                </div>
+                <div class="input-x-label">
+                    <label for="password" class="comfortaa-medium">Enter Your Password</label>
+                    <input type="password" name="pword" id="password"/>
+                </div>
+                <div class="input-x-label">
+                    <label for="comfirm" class="comfortaa-medium">Confirm Your Password</label>
+                    <input type="password" name="c-pword" id="comfirm"/>
+                </div>
+                
+                <button type="submit" class="my-button"><p class="k2d-bold">Create Account</p></button>
+            </form>
+
+            <div class="ui horizontal divider comfortaa-bold">Already Have an Account?</div>
+
+            <a href="{{ url_for('login') }}" class="my-button small k2d-bold">Log In</a>
+        </div>
+        
+    </div>
+
+{% endblock %}

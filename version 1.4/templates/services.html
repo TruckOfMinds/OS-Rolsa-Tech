@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block head %} <title>Services | Rolsa Technologies</title> {% endblock %}
+
+{% block content %}
+
+    <div id="options">
+
+        <a class="consultations" href="/services/consultations">
+            <img src="{{ url_for('static', filename='/photos/consult.png') }}" alt="Financial Consultant with Charts and Checklists" class="consult">
+            <h2 class="consult k2d-extrabold">Consultations</h2>
+        </a>
+                                              
+        <a class="installations" href="/services/installations">
+            <img src="{{ url_for('static', filename='/photos/install.png') }}" alt="Worker in Blue Installing Solar Panels " class="install">
+            <h2 class="install k2d-extrabold">Installations</h2>
+        </a>
+
+    </div>
+
+{% endblock %}

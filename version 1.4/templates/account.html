@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block head %} <title>{{data['uname']}} | Rolsa Technologies</title> {% endblock %}
+
+{% block content %}
+
+    <div class="account-wrapper">
+
+        {% if data['uname'][-1] == 's' %}
+            <h2 class="k2d-extrabold name"><i>{{data['uname']}}</i>' Profile</h2>
+        {% else %}
+            <h2 class="k2d-extrabold name"><i>{{data['uname']}}</i>'s Profile</h2>
+        {% endif %}
+
+        <div class="my-card tracker">
+            {% if not data['month'] %}
+                <p class="comfortaa-medium">Use our CO₂ calculator to start tracking your emissions</p>
+            {% else %}
+                <p class="comfortaa-medium">Carbon emissions for {{data['month']}}</p>
+            {% endif %}
+            <h1 class="k2d-extrabold total">{{data['co2']}}<span class="k2d-bold units">gCO₂e</span></h1>
+        </div>
+
+        <span class="my-card orders">
+            <i class="money check icon"></i>
+            <h2 class="k2d-extrabold">Your Orders</h2>
+        </span>
+
+        <form method="post" class="user-info">
+            <div class="input-x-label">
+                <label for="uname" class="comfortaa-medium">Username</label>
+                <input type="text" name="uname" id="uname" placeholder="{{data['uname']}}"/>
+            </div>
+            <div class="input-x-label">
+                <label for="fname" class="comfortaa-medium">First Name</label>
+                <input type="text" name="fname" id="fname" placeholder="{{data['fname']}}"/>
+            </div>
+            <div class="input-x-label">
+                <label for="lname" class="comfortaa-medium">Last Name</label>
+                <input type="text" name="lname" id="lname" placeholder="{{data['lname']}}"/>
+            </div>
+            <button type="submit" class="my-button side"><p class="k2d-bold">Confirm Changes</p></button>
+        </form>
+
+        <div class="deleters">
+            <a href="{{ url_for('logout') }}" class="my-button logout k2d-bold">Log Out</a>
+            <a href="{{ url_for('delete') }}" class="my-button delete k2d-bold">Delete Account</a>
+        </div>
+
+    </div>
+
+{% endblock %}

@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+
+{% block head %} <title>Home | Rolsa Technologies</title> {% endblock %}
+
+{% block content %}
+
+    {# retrieves and displays a list of flash() messages #}
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for cat, msg in messages %}
+                <p class="flashes {{cat}} long k2d-medium"><i>{{ msg }}</i></p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+
+    <div id="hero">
+        <div class="content">
+
+            <h1 class="k2d-extrabold"><i>Restore the Planet<br>with Rolsa!</i></h1>
+
+            <div class="my-card home">
+                <p class="comfortaa-medium">
+                    Some common names for what you are reading are: filler text, placeholder text, 
+                    and dummy text. If the web designer had some useful text to place here, this is 
+                    how the typeface would appear.
+                </p>
+            </div>
+
+            <span class="scroll-indicator">
+                {# mouse svg #}
+                <svg width="54" height="54" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg" id="mouse">
+                    <g clip-path="url(#clip0_3_255)">
+                    <path d="M31.2188 6.75H22.7812C16.2574 6.75 10.9688 12.0386 10.9688 18.5625V35.4375C10.9688 41.9614 16.2574 47.25 22.7812 47.25H31.2188C37.7426 47.25 43.0312 41.9614 43.0312 35.4375V18.5625C43.0312 12.0386 37.7426 6.75 31.2188 6.75Z" stroke="#020A0A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M27 24.4688V16.0312" stroke="#020A0A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                    <defs>
+                    <clipPath id="clip0_3_255">
+                    <rect width="54" height="54" fill="white"/>
+                    </clipPath>
+                    </defs>
+                </svg>
+                {# caption serves as alt text #}
+                <p class="comfortaa-bold">Scroll to see more of us</p>
+            </span>
+            
+        </div>
+        <img src="{{ url_for('static', filename='/photos/hero-img.svg') }}" alt="Solar Panel Construction Digital Art" class="hero">
+    </div>
+
+
+    <div id="about">
+
+        <h2 class="k2d-extrabold">About Us</h2>
+
+        <div class="content">
+            <img src="{{ url_for('static', filename='/photos/nature.png') }}" alt="Nature with Clean Energy" id="nature">
+            
+            <div class="my-card big home">
+                <p class="comfortaa-medium">
+                    This text is only here to validate the layout. It isn't worth reading. 
+                    What you are reading now is not what you will be reading in this space 
+                    once this web page is completed. We aren't quite sure what to put here yet. 
+                    This is placeholder text that the web designer put here to make sure words 
+                    appear properly on your web page.
+                </p>
+                <p class="comfortaa-medium">
+                    This text is going to be replaced once the web page is completed. 
+                    What you are reading now is not what you will be reading in this 
+                    space once this web page is completed. 
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div id="carbon">
+
+        <h2 class="k2d-extrabold">CO₂ Calculator</h2>
+
+        <div class="my-card wide">
+            <p class="comfortaa-medium">
+                This text is only here to validate the layout. It isn't worth reading. 
+                What you are reading now is not what you will be reading in this space 
+                once this web page is completed. We aren't quite sure what to put here yet. 
+                This is placeholder text that the web designer put here to make sure words 
+                appear properly on your web page.
+            </p>
+        </div>
+
+        <div class="content">
+            <form method="post">
+                <div class="input-x-label">
+                    <label for="energy" class="comfortaa-medium">This month's Energy Usage</label>
+                    <input type="number" name="energy" id="energy" placeholder="0 kWh"/>
+                </div>
+
+                <div class="input-x-label">
+                    <label for="cow" class="comfortaa-medium">This month's Beef Intake</label>
+                    <select name="cow" id="cow">
+                        <option value="0">0 kg</option>
+                        <option value="2.5">1-5 kg</option>
+                        <option value="7.5">5-10 kg</option>
+                        <option value="10">10+ kg</option>
+                    </select>
+                </div>
+
+                <div class="input-x-label">
+                    <label for="lamb" class="comfortaa-medium">This month's Lamb Intake</label>
+                    <select name="lamb" id="lamb">
+                        <option value="0">0 kg</option>
+                        <option value="2.5">1-5 kg</option>
+                        <option value="7.5">5-10 kg</option>
+                        <option value="10">10+ kg</option>
+                    </select>
+                </div>
+
+                <div class="input-x-label">
+                    <label for="car" class="comfortaa-medium">This month's Car Travel Time</label>
+                    <input type="number" name="car" id="car" placeholder="0 km"/>
+                </div>
+                
+                <div class="input-x-label">
+                    <label for="bus" class="comfortaa-medium">This month's Bus Travel Time</label>
+                    <input type="number" name="bus" id="bus" placeholder="0 km"/>
+                </div>
+                <button type="submit" class="my-button"><p class="k2d-bold">Calculate</p></button>
+            </form>
+
+            <div class="results my-card">
+                <p class="comfortaa-regular intro">Your Carbon Footprint is...</p>
+                <h1 class="k2d-extrabold total">{{calc[5]}}<span class="k2d-bold units">gCO₂e</span></h1>
+                
+                <div class="indiv-results">
+                    <p class="comfortaa-bold">Energy Usage - {{calc[0]}}</p>
+                    <div class="my-divider"></div>
+                    <p class="comfortaa-bold">Diet - {{calc[1] + calc[2]}}</p>
+                    <div class="my-divider"></div>
+                    <p class="comfortaa-bold">Transport - {{calc[3] + calc[4]}}</p>
+                </div>
+                <p class="comfortaa-medium help">
+                    This text is only here to validate the layout. It isn't worth reading. 
+                    What you are reading now is not what you will be reading in this space 
+                    once this web page is completed.
+                </p>
+            </div>
+    
+        </div>
+
+        
+    </div>
+
+
+{#  <div id="news">
+
+        <h2 class="k2d-extrabold">News in Energy</h2>
+
+        <div id="articles">
+            {% for a in range(3) %}
+            
+                <div class="article">
+                    {% set url = '/photos/'+{{ a['image'] }} %}
+                    <img src="{{ url_for('static', filename=url) }}" class="news-img">
+
+                    <div>
+                        <h3 class="k2d-extrabold">{{ a['header'] }}</h3>
+                        <p class="comfortaa-medium">{{ a['content'] }}</p>
+                        <a href="{{ src }}" class="my-button small k2d-extrabold">Read Full Article</a>
+                        <p class="comfortaa-medium">{{ a['date'] }}</p>
+                    </div>
+                </div>
+
+            {% endfor %}
+        </div>
+
+    </div>  #}
+
+{% endblock %}

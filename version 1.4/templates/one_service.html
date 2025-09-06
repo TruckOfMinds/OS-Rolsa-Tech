@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block head %} 
+
+    {% if service in c_names %} 
+        <title>Consultations | Rolsa Technologies</title>
+
+        {% else %} {# if in i_names #}
+        <title>Installations | Rolsa Technologies</title>
+    {% endif %}
+    
+{% endblock %}
+
+{% block content %}
+
+     {# variations depending on service type #}
+    {% if service in c_names %} 
+        {% set serve = 'Consultations' %}
+        {% set url = '/photos/consultant.png' %}
+        {% set alt = 'A Group Meeting at a Table With the Rolsa Technologies Consultant' %}
+
+    {% else %}
+        {% set serve = 'Installations' %}
+        {% set url = '/photos/installation.jpg' %}
+        {% set alt = 'Children on Bicycles Passing Houses and Solar Panels' %}
+    {% endif %}
+
+
+    {# retrieves and displays a list of flash() messages #}
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for cat, msg in messages %}
+                <p class="flashes {{cat}} long k2d-medium"><i>{{ msg }}</i></p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+
+    <div id="service">
+
+        <div class="header">
+            <h2 class="k2d-extrabold">{{ serve }}</h2>
+            <img class="service" src="{{ url_for('static', filename=url) }}" alt="{{ alt }}">
+        </div>
+
+        <form method="post" class="service">
+
+            <div class="input-x-label">
+                <label for="date" class="comfortaa-medium">Select a Date</label>
+                <input type="datetime-local" name="date" id="date"/>
+            </div>
+
+            <div class="input-x-label">
+                <label for="notes" class="comfortaa-medium">Enter any Additional Details</label>
+                <textarea class="long" type="text" name="notes" id="notes"></textarea>
+            </div>
+
+            <button class="my-button big" type="submit">
+                <p class="k2d-bold">Book {{ serve[:-1] }}</p>
+            </button>
+
+        </form>
+    </div>
+    
+
+{% endblock %}
